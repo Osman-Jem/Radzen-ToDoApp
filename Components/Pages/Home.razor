@@ -1,0 +1,30 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using Radzen_ToDoApp.Models
+
+<PageTitle>ToDo-App</PageTitle>
+
+<RadzenTextBox @bind-Value="newTask" Placeholder="Skriv uppgift" Style="width:300px" />
+<RadzenDatePicker @bind-Value="newDeadline" Style="margin-left:10px;" />
+<RadzenDropDown @bind-Value="selectedPriority" Data="Enum.GetValues<Priority>()" TValue="Priority" Style="width:150px; margin-left:10px;" />
+<RadzenButton Text="Lägg till" Click="AddTask" Style="margin-left:10px;" />
+
+<RadzenDataGrid Data="@tasks" TItem="TaskItem" AutoGenerateColumns="false" FilterMode="FilterMode.Simple" AllowSorting="true" AllowFiltering="true" Style="margin-top:20px; width:750px;">
+    <Columns>
+        <RadzenDataGridColumn TItem="TaskItem" Property="Text" Title="Uppgifter" />
+        <RadzenDataGridColumn TItem="TaskItem" Property="Done" Title="Klar">
+            <Template Context="task">
+                <RadzenCheckBox @bind-Value="task.Done" TriState="false" />
+            </Template>
+        </RadzenDataGridColumn>
+        <RadzenDataGridColumn TItem="TaskItem" Property="Deadline" Title="Deadline" />
+        <RadzenDataGridColumn TItem="TaskItem" Property="Priority" Title="Prioritet" />
+        <RadzenDataGridColumn TItem="TaskItem" Context="task" Width="70px">
+            <Template Context="task">
+                <RadzenButton Icon="delete" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Danger" Click="@(args => RemoveTask(task))" />
+            </Template>
+        </RadzenDataGridColumn>
+    </Columns>
+</RadzenDataGrid>
+
+<RadzenNotification />

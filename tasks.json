@@ -1,0 +1,17 @@
+[
+  {
+    "Text": "Köp mjölk",
+    "Done": false,
+    "Priority": 2
+  },
+  {
+    "Text": "Träna",
+    "Done": true,
+    "Priority": 2
+  },
+  {
+    "Text": "Städa rummet",
+    "Done": false,
+    "Priority": 1
+  }
+]
