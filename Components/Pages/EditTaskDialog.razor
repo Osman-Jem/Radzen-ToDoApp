@@ -1,0 +1,29 @@
+﻿@using Radzen_ToDoApp.Models
+@using Radzen
+@inherits RadzenComponent
+
+<RadzenTemplateForm Data="@Task" TItem="TaskItem" Submit="OnSubmit">
+    <div class="rz-p-3">
+        <RadzenTextBox @bind-Value="Task.Text" Placeholder="Uppgift" Style="width:100%" />
+        <RadzenDatePicker @bind-Value="Task.Deadline" Style="width:100%; margin-top:10px;" />
+        <RadzenDropDown @bind-Value="Task.Priority" Data="Enum.GetValues<Priority>()" TValue="Priority" Style="width:100%; margin-top:10px;" />
+
+        <div style="margin-top:15px; text-align:right;">
+            <RadzenButton ButtonType="ButtonType.Submit" Text="Spara" Style="margin-right:5px;" />
+            <RadzenButton Text="Avbryt" ButtonStyle="ButtonStyle.Light" Click="() => DialogService.Close(null)" />
+        </div>
+    </div>
+</RadzenTemplateForm>
+
+
+@code 
+{
+    [Parameter] public TaskItem Task { get; set; }
+    [Inject] DialogService DialogService { get; set; }
+
+    void OnSubmit()
+    {
+        DialogService.Close(Task);
+    }
+
+}

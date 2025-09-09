@@ -10,9 +10,9 @@ public class TaskItem
 
 public enum Priority
 {
-    Low,
+    High,
     Medium,
-    High
+    Low
 }
 
 

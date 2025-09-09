@@ -19,8 +19,9 @@
         </RadzenDataGridColumn>
         <RadzenDataGridColumn TItem="TaskItem" Property="Deadline" Title="Deadline" />
         <RadzenDataGridColumn TItem="TaskItem" Property="Priority" Title="Prioritet" />
-        <RadzenDataGridColumn TItem="TaskItem" Context="task" Width="70px">
+        <RadzenDataGridColumn TItem="TaskItem" Context="task" Width="140px">
             <Template Context="task">
+                <RadzenButton Icon="edit" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Primary" Click="@(args => EditTask(task))" Style="margin-right:5px;" />
                 <RadzenButton Icon="delete" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Danger" Click="@(args => RemoveTask(task))" />
             </Template>
         </RadzenDataGridColumn>
@@ -28,3 +29,4 @@
 </RadzenDataGrid>
 
 <RadzenNotification />
+<RadzenDialog />

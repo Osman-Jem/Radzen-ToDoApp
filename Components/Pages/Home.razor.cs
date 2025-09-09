@@ -10,6 +10,8 @@ namespace Radzen_ToDoApp.Components.Pages;
 public partial class Home : ComponentBase
 {
     [Inject] NotificationService NotificationService { get; set; }
+    [Inject] DialogService DialogService { get; set; }
+    
     private string filePath = Path.Combine(AppContext.BaseDirectory, "tasks.json");
     string newTask;
     DateTime newDeadline = DateTime.Today; // default till idag
@@ -37,6 +39,30 @@ public partial class Home : ComponentBase
     {
         var json = JsonConvert.SerializeObject(tasks, Formatting.Indented);
         await File.WriteAllTextAsync(filePath, json, new UTF8Encoding(false));
+    }
+
+    async Task EditTask(TaskItem task)
+    {
+        var result = await DialogService.OpenAsync<EditTaskDialog>("Redigera uppgift",
+            new Dictionary<string, object>
+            {
+                ["Task"] = task
+            },
+            new DialogOptions { Width = "500px", Height = "340px" });
+
+        if (result != null)
+        {
+            var updatedTask = (TaskItem)result;
+
+            var index = tasks.IndexOf(task);
+            if (index != -1)
+            {
+                tasks[index] = updatedTask;
+                StateHasChanged();
+                await SaveTasks();
+                NotificationService.Notify(NotificationSeverity.Success, "Uppgift uppdaterad", updatedTask.Text);
+            }
+        }
     }
 
     void AddTask()

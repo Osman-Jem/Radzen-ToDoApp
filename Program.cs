@@ -8,6 +8,8 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddRadzenComponents(); // Register Radzen services
 builder.Services.AddScoped<NotificationService>(); // Register NotificationService
+builder.Services.AddScoped<DialogService>(); // Register DialogService
+
 
 var app = builder.Build();
 
