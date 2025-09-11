@@ -13,9 +13,8 @@ public partial class Home : ComponentBase
     [Inject] DialogService DialogService { get; set; }
     
     private string filePath = Path.Combine(AppContext.BaseDirectory, "tasks.json");
-    string newTask;
-    DateTime newDeadline = DateTime.Today; // default till idag
-    Priority selectedPriority = Priority.Medium;
+    
+    TaskItem task = new TaskItem{};
 
     ObservableCollection<TaskItem> tasks = new ObservableCollection<TaskItem>{}; // så att UI uppdateras automatiskt istället för List<TaskItem>
 
@@ -67,27 +66,25 @@ public partial class Home : ComponentBase
 
     void AddTask()
     {
-        if (!string.IsNullOrWhiteSpace(newTask))
+        // Validering hanteras automatiskt av RadzenTemplateForm istället
+        if (task == null) return;
+
+        // Lägg till uppgiften
+        tasks.Add(new TaskItem
         {
-            var item = new TaskItem
-            {
-                Text = newTask,
-                Done = false,
-                Deadline = newDeadline,
-                Priority = selectedPriority
-            };
+            Text = task.Text,
+            Deadline = task.Deadline,
+            Priority = task.Priority,
+            Done = false
+        });
 
-            tasks.Add(item); // Direkt uppdatering i UI
+        NotificationService.Notify(NotificationSeverity.Success, "Uppgift tillagd", task.Text);
 
-            // Visa notis
-            NotificationService.Notify(NotificationSeverity.Success, "Uppgift tillagd", newTask);
+        // Nollställer formuläret
+        this.task = new TaskItem();
 
-            // Töm
-            newTask = string.Empty;
-            newDeadline = DateTime.Today;
-
-            SaveTasks();
-        }
+        SaveTasks(); // Sparar ändrigarna i Json-filen
+        
     }
 
     void RemoveTask(TaskItem task)

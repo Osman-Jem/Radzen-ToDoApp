@@ -4,10 +4,24 @@
 
 <PageTitle>ToDo-App</PageTitle>
 
-<RadzenTextBox @bind-Value="newTask" Placeholder="Skriv uppgift" Style="width:300px" />
+<RadzenTemplateForm Data="@task" TItem="TaskItem" Submit="AddTask">
+    <DataAnnotationsValidator />
+    <RadzenTextBox @bind-Value="task.Text" Name="Text" Placeholder="Skriv uppgift" Style="width:300px" />
+    <ValidationMessage For="@(() => task.Text)" />
+
+    <RadzenDatePicker @bind-Value="task.Deadline" Name="Deadline" Style="margin-left:10px;" />
+    <ValidationMessage For="@(() => task.Deadline)" />
+
+    <RadzenDropDown @bind-Value="task.Priority" Data="Enum.GetValues<Priority>()" TValue="Priority" Name="Priority" Style="width:150px; margin-left:10px;" />
+    <ValidationMessage For="@(() => task.Priority)" />
+
+    <RadzenButton ButtonType="ButtonType.Submit" Text="Lägg till" Style="margin-left:10px;" />
+</RadzenTemplateForm>
+
+@* <RadzenTextBox @bind-Value="newTask" Placeholder="Skriv uppgift" Style="width:300px" />
 <RadzenDatePicker @bind-Value="newDeadline" Style="margin-left:10px;" />
 <RadzenDropDown @bind-Value="selectedPriority" Data="Enum.GetValues<Priority>()" TValue="Priority" Style="width:150px; margin-left:10px;" />
-<RadzenButton Text="Lägg till" Click="AddTask" Style="margin-left:10px;" />
+<RadzenButton Text="Lägg till" Click="AddTask" Style="margin-left:10px;" /> *@
 
 <RadzenDataGrid Data="@tasks" TItem="TaskItem" AutoGenerateColumns="false" FilterMode="FilterMode.Simple" AllowSorting="true" AllowFiltering="true" Style="margin-top:20px; width:750px;">
     <Columns>
